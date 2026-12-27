@@ -2,18 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://your-website-url.example.com/index.html</loc>
-    <lastmod>2026-12-26T21:25:40.689Z</lastmod>
+    <lastmod>2026-12-27T11:23:18.897Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/posts/post-with-code/index.html</loc>
-    <lastmod>2026-12-26T21:01:28.206Z</lastmod>
+    <lastmod>2026-12-27T11:02:33.637Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/about.html</loc>
-    <lastmod>2026-12-26T21:56:06.701Z</lastmod>
+    <lastmod>2026-12-27T11:24:00.185Z</lastmod>
   </url>
   <url>
     <loc>https://your-website-url.example.com/posts/welcome/index.html</loc>
-    <lastmod>2026-12-26T21:01:28.202Z</lastmod>
+    <lastmod>2026-12-27T11:09:38.195Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/connect-rstudio-to-git/index.html</loc>
+    <lastmod>2026-12-27T11:14:22.751Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/create-blog-using-quarto/index.html</loc>
+    <lastmod>2026-12-27T11:14:06.719Z</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,108 @@
+---
+title: "How to connect Rstudio to Git and Github"
+description: "A simple step-by-step guide to connect RStudio to Git and GitHub using a few lines of R."
+author: "Shivangi Dixit"
+date: "2026-12-27"
+categories: [Github]
+---
+
+![](rstudio_git_blog_image.png){width="410"}
+
+```{r setup, include=FALSE}
+# Show the code in the post, but do not run it when knitting
+knitr::opts_chunk$set(echo = TRUE, eval = FALSE)
+```
+
+Git keeps a history of your work, so you can always go back to an earlier version. GitHub stores a copy online, which makes it easy to back up and share. Once RStudio is connected to both, you can do all of this without leaving RStudio.
+
+You only need a GitHub account and a few lines of R. Run each command in the RStudio Console.
+
+## 1. Install Git and two R packages
+
+Download Git from [git-scm.com](https://git-scm.com) and install it. Restart RStudio so it can find Git.
+
+Then install two helper packages:
+
+```{r}
+install.packages(c("usethis", "gitcreds"))
+```
+
+## 2. Tell Git who you are
+
+Git adds your name and email to every change you save. Use the same email as your GitHub account.
+
+```{r}
+usethis::use_git_config(
+  user.name = "Your Name",
+  user.email = "your.email@example.com"
+)
+```
+
+## 3. Create a GitHub token
+
+A token works like a password that lets RStudio talk to GitHub.
+
+```{r}
+usethis::create_github_token()
+```
+
+This opens GitHub in your browser with the right options already selected. Choose an expiration date, click **Generate token**, and copy it straight away. GitHub shows it only once. You set this up once, and only need a new token when the old one expires.
+
+## 4. Save the token
+
+```{r}
+gitcreds::gitcreds_set()
+```
+
+Run above code, and paste your copied token when prompted. Keep it private, and never save it in a script.
+
+## 5. Start using Git in your project
+
+Open your project in RStudio and run:
+
+```{r}
+usethis::use_git()
+```
+
+Say yes when it asks to commit your files. A commit is a saved snapshot of your work. If it asks to restart RStudio, say yes to that too.
+
+At this point, your files are saved in Git on your computer only. They are not on GitHub yet.
+
+## 6. Send your project to GitHub
+
+```{r}
+usethis::use_github()
+```
+
+This creates a new GitHub repository, links it to your project, and uploads your files. The new page then opens in your browser.
+
+The repository is public by default. To keep it private, run this instead:
+
+```{r}
+usethis::use_github(private = TRUE)
+```
+
+## Already have a repository on GitHub?
+
+Do steps 1 to 4, then skip steps 5 and 6 and do this:
+
+1.  Copy the repository's HTTPS link from GitHub.
+2.  In RStudio, go to **File \> New Project \> Version Control \> Git**.
+3.  Paste the link, choose a folder, and click **Create Project**.
+
+## What to do from now on
+
+You will now see a **Git** tab in RStudio. Your everyday routine is short:
+
+1.  **Pull** to get the latest version from GitHub.
+2.  Make your changes and save your files.
+3.  Tick the files you changed, then click **Commit** and write a short message.
+4.  **Push** to send your changes to GitHub.
+
+That's it. Your Rstudio is now connected to Github. You can see your project under Repositories section on Github.
+
+References:
+
+<https://rfortherestofus.com/2021/02/how-to-use-git-github-with-r>
+
+<https://jmausolf.github.io/courses/cfss/git05.html>

@@ -9,62 +9,361 @@
 <link>https://your-website-url.example.com/</link>
 <atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog built with Quarto</description>
-<generator>quarto-1.8.25</generator>
+<generator>quarto-1.11.9</generator>
 <lastBuildDate>Sat, 26 Dec 2026 18:30:00 GMT</lastBuildDate>
 <item>
-  <title>Post With Code</title>
-  <dc:creator>Harlow Malloc</dc:creator>
-  <link>https://your-website-url.example.com/posts/post-with-code/</link>
+  <title>How to connect Rstudio to Git and Github</title>
+  <dc:creator>Shivangi Dixit</dc:creator>
+  <link>https://your-website-url.example.com/posts/connect-rstudio-to-git/</link>
   <description><![CDATA[ 
 
 
 
 
 
-<p>This is a post with executable code.</p>
+<p><img src="https://your-website-url.example.com/posts/connect-rstudio-to-git/rstudio_git_blog_image.png" class="img-fluid" width="410"></p>
+<p>Git keeps a history of your work, so you can always go back to an earlier version. GitHub stores a copy online, which makes it easy to back up and share. Once RStudio is connected to both, you can do all of this without leaving RStudio.</p>
+<p>You only need a GitHub account and a few lines of R. Run each command in the RStudio Console.</p>
+<section id="install-git-and-two-r-packages" class="level2">
+<h2 class="anchored" data-anchor-id="install-git-and-two-r-packages">1. Install Git and two R packages</h2>
+<p>Download Git from <a href="https://git-scm.com">git-scm.com</a> and install it. Restart RStudio so it can find Git.</p>
+<p>Then install two helper packages:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="dv" style="color: #AD0000;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+font-style: inherit;">install.packages</span>(<span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">1</span></span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
+font-style: inherit;">"usethis"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gitcreds"</span>))</span></code></pre></div></div>
 </div>
+</section>
+<section id="tell-git-who-you-are" class="level2">
+<h2 class="anchored" data-anchor-id="tell-git-who-you-are">2. Tell Git who you are</h2>
+<p>Git adds your name and email to every change you save. Use the same email as your GitHub account.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">usethis<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">use_git_config</span>(</span>
+<span id="cb2-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">user.name =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Your Name"</span>,</span>
+<span id="cb2-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">user.email =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"your.email@example.com"</span></span>
+<span id="cb2-4">)</span></code></pre></div></div>
 </div>
+</section>
+<section id="create-a-github-token" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-github-token">3. Create a GitHub token</h2>
+<p>A token works like a password that lets RStudio talk to GitHub.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">usethis<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">create_github_token</span>()</span></code></pre></div></div>
+</div>
+<p>This opens GitHub in your browser with the right options already selected. Choose an expiration date, click <strong>Generate token</strong>, and copy it straight away. GitHub shows it only once. You set this up once, and only need a new token when the old one expires.</p>
+</section>
+<section id="save-the-token" class="level2">
+<h2 class="anchored" data-anchor-id="save-the-token">4. Save the token</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">gitcreds<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">gitcreds_set</span>()</span></code></pre></div></div>
+</div>
+<p>Run above code, and paste your copied token when prompted. Keep it private, and never save it in a script.</p>
+</section>
+<section id="start-using-git-in-your-project" class="level2">
+<h2 class="anchored" data-anchor-id="start-using-git-in-your-project">5. Start using Git in your project</h2>
+<p>Open your project in RStudio and run:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">usethis<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">use_git</span>()</span></code></pre></div></div>
+</div>
+<p>Say yes when it asks to commit your files. A commit is a saved snapshot of your work. If it asks to restart RStudio, say yes to that too.</p>
+<p>At this point, your files are saved in Git on your computer only. They are not on GitHub yet.</p>
+</section>
+<section id="send-your-project-to-github" class="level2">
+<h2 class="anchored" data-anchor-id="send-your-project-to-github">6. Send your project to GitHub</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">usethis<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">use_github</span>()</span></code></pre></div></div>
+</div>
+<p>This creates a new GitHub repository, links it to your project, and uploads your files. The new page then opens in your browser.</p>
+<p>The repository is public by default. To keep it private, run this instead:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1">usethis<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">use_github</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">private =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span></code></pre></div></div>
+</div>
+</section>
+<section id="already-have-a-repository-on-github" class="level2">
+<h2 class="anchored" data-anchor-id="already-have-a-repository-on-github">Already have a repository on GitHub?</h2>
+<p>Do steps 1 to 4, then skip steps 5 and 6 and do this:</p>
+<ol type="1">
+<li>Copy the repository’s HTTPS link from GitHub.</li>
+<li>In RStudio, go to <strong>File &gt; New Project &gt; Version Control &gt; Git</strong>.</li>
+<li>Paste the link, choose a folder, and click <strong>Create Project</strong>.</li>
+</ol>
+</section>
+<section id="what-to-do-from-now-on" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-do-from-now-on">What to do from now on</h2>
+<p>You will now see a <strong>Git</strong> tab in RStudio. Your everyday routine is short:</p>
+<ol type="1">
+<li><strong>Pull</strong> to get the latest version from GitHub.</li>
+<li>Make your changes and save your files.</li>
+<li>Tick the files you changed, then click <strong>Commit</strong> and write a short message.</li>
+<li><strong>Push</strong> to send your changes to GitHub.</li>
+</ol>
+<p>That’s it. Your Rstudio is now connected to Github. You can see your project under Repositories section on Github.</p>
+<p>References:</p>
+<p><a href="https://rfortherestofus.com/2021/02/how-to-use-git-github-with-r" class="uri">https://rfortherestofus.com/2021/02/how-to-use-git-github-with-r</a></p>
+<p><a href="https://jmausolf.github.io/courses/cfss/git05.html" class="uri">https://jmausolf.github.io/courses/cfss/git05.html</a></p>
 
 
+</section>
 
  ]]></description>
-  <category>news</category>
-  <category>code</category>
-  <category>analysis</category>
-  <guid>https://your-website-url.example.com/posts/post-with-code/</guid>
+  <category>Github</category>
+  <guid>https://your-website-url.example.com/posts/connect-rstudio-to-git/</guid>
   <pubDate>Sat, 26 Dec 2026 18:30:00 GMT</pubDate>
-  <media:content url="https://your-website-url.example.com/posts/post-with-code/image.jpg" medium="image" type="image/jpeg"/>
 </item>
 <item>
-  <title>Welcome To My Blog</title>
-  <dc:creator>Tristan O&#39;Malley</dc:creator>
-  <link>https://your-website-url.example.com/posts/welcome/</link>
+  <title>How to create Blog using Quarto</title>
+  <dc:creator>Shivangi Dixit</dc:creator>
+  <link>https://your-website-url.example.com/posts/create-blog-using-quarto/</link>
   <description><![CDATA[ 
 
 
 
 
 
-<p>This is the first post in a Quarto blog. Welcome!</p>
-<p><img src="https://your-website-url.example.com/posts/welcome/thumbnail.jpg" class="img-fluid"></p>
-<p>Since this post doesn’t specify an explicit <code>image</code>, the first image in the post will be used in the listing page of posts.</p>
+<p><img src="https://your-website-url.example.com/posts/create-blog-using-quarto/quarto_blog_image.png" class="img-fluid" width="376"></p>
+<p>Quarto is an open-source scientific and technical publishing system developed by Posit that allows you to build static websites and blogs directly from plain-text Markdown files and Jupyter notebooks.</p>
+<p>Built on Pandoc, it is widely used by data scientists, researchers, and developers to publish articles, books containing executable code, mathematical equations, and interactive visualizations.</p>
+<p>In this post, we’ll create a blog in RStudio and publish it for free on GitHub Pages.</p>
+<section id="what-you-need" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-need">What you need</h2>
+<ul>
+<li>RStudio (recent versions come with Quarto)</li>
+<li>Git installed on your computer</li>
+<li>A GitHub account</li>
+</ul>
+</section>
+<section id="create-the-blog" class="level2">
+<h2 class="anchored" data-anchor-id="create-the-blog">1. Create the blog</h2>
+<p>In RStudio, go to <strong>File &gt; New Project &gt; New Directory &gt; Quarto Blog</strong>. Give it a name, such as <code>myblog</code>, and create the project.</p>
+<p>Open <code>index.qmd</code> and click <strong>Render</strong>. You’ll see a preview of your new blog.</p>
+<p>These are the files you’ll use most:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>_quarto.yml</code></td>
+<td>Settings for the whole site</td>
+</tr>
+<tr class="even">
+<td><code>index.qmd</code></td>
+<td>Home page, which lists your posts</td>
+</tr>
+<tr class="odd">
+<td><code>about.qmd</code></td>
+<td>About page</td>
+</tr>
+<tr class="even">
+<td><code>posts/</code></td>
+<td>Folder for your blog posts</td>
+</tr>
+<tr class="odd">
+<td><code>styles.css</code></td>
+<td>Your own styling, if you want any</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="get-it-ready-for-github-pages" class="level2">
+<h2 class="anchored" data-anchor-id="get-it-ready-for-github-pages">2. Get it ready for GitHub Pages</h2>
+<p>Quarto normally saves the finished site in a folder called <code>_site</code>. GitHub Pages can read from a folder called <code>docs</code>, so we’ll use that instead.</p>
+<p>Open <code>_quarto.yml</code> and change the <code>project</code> section at the top to this. Keep the spaces at the start of the lines, because they matter.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">project</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span></span>
+<span id="cb1-2"><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">  </span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">type</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> website</span></span>
+<span id="cb1-3"><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">  </span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">output-dir</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> docs</span></span></code></pre></div></div>
+<p>Next, run this in the R <strong>Console</strong>. It adds an empty file that tells GitHub to publish your site as it is.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">file.create</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">".nojekyll"</span>)</span></code></pre></div></div>
+<p>Now build the site by running Render button.</p>
+<p>You should see a new <code>docs</code> folder in the <strong>Files</strong> pane. If you don’t, click the refresh icon.</p>
+</section>
+<section id="upload-it-to-github" class="level2">
+<h2 class="anchored" data-anchor-id="upload-it-to-github">3. Upload it to GitHub</h2>
+<p>On GitHub, create a new, empty public repository called <code>myblog</code>. Don’t add a README.</p>
+<p>Then run these commands in the <strong>Terminal</strong>, one at a time. Replace <code>YOUR-USERNAME</code> with your own.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> init</span>
+<span id="cb3-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> add .</span>
+<span id="cb3-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> commit <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-m</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Create my blog"</span></span>
+<span id="cb3-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> branch <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-M</span> main</span>
+<span id="cb3-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> remote add origin https://github.com/YOUR-USERNAME/myblog.git</span>
+<span id="cb3-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> push <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-u</span> origin main</span></code></pre></div></div>
+<p>You only need to do this full setup once.</p>
+</section>
+<section id="turn-on-the-website" class="level2">
+<h2 class="anchored" data-anchor-id="turn-on-the-website">4. Turn on the website</h2>
+<ol type="1">
+<li>Open your repository on GitHub and go to <strong>Settings &gt; Pages</strong>.</li>
+<li>Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>.</li>
+<li>Select <code>main</code> and <code>/docs</code>, then click <strong>Save</strong>.</li>
+</ol>
+<p>Wait a few minutes, then visit <code>https://YOUR-USERNAME.github.io/myblog</code>. Your blog is live!</p>
+</section>
+<section id="write-a-new-post" class="level2">
+<h2 class="anchored" data-anchor-id="write-a-new-post">5. Write a new post</h2>
+<p>Inside <code>posts</code>, create a folder for your post, such as <code>my-first-post</code>. Add a file called <code>index.qmd</code> to it and start with this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">---</span></span>
+<span id="cb4-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">title</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> </span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"My first post"</span></span>
+<span id="cb4-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">date</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> </span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"2026-12-27"</span></span>
+<span id="cb4-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">categories</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> </span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">[</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">news</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">]</span></span>
+<span id="cb4-5"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">---</span></span></code></pre></div></div>
+<p>Write your post below the second <code>---</code>. When you’re happy with it, render the site and upload the changes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> add .</span>
+<span id="cb5-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> commit <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-m</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Added my first post"</span></span>
+<span id="cb5-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> push</span></code></pre></div></div>
+<p>Use the same commands whenever you change something. A good first change is <code>about.qmd</code>, where you can tell readers who you are.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p><a href="https://quarto.org/docs/get-started/hello/rstudio.html" class="uri">https://quarto.org/docs/get-started/hello/rstudio.html</a></p>
+<p><a href="https://quarto.org/docs/publishing/github-pages.html">Quarto guide to GitHub Pages</a> covers other ways to publish, including doing it automatically with GitHub Actions.</p>
 
 
+</section>
 
  ]]></description>
-  <category>news</category>
-  <guid>https://your-website-url.example.com/posts/welcome/</guid>
-  <pubDate>Wed, 23 Dec 2026 18:30:00 GMT</pubDate>
+  <category>Quarto</category>
+  <category>Github</category>
+  <guid>https://your-website-url.example.com/posts/create-blog-using-quarto/</guid>
+  <pubDate>Sat, 26 Dec 2026 18:30:00 GMT</pubDate>
 </item>
 </channel>
 </rss>

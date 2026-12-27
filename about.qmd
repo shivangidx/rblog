@@ -10,6 +10,17 @@ about:
     - icon: github
       text: Github
       href: https://github.com/shivangidx
+      
+include-after-body:
+  - text: |
+      <script>
+      document.querySelectorAll(".navbar-nav .nav-link").forEach(function (link) {
+        if (link.textContent.trim() === "About") {
+          link.textContent = "Blog";
+          link.setAttribute("href", "index.html");
+        }
+      });
+      </script>
 ---
 
 Analytics Consultant with 6+ yrs of experience in Data Science domain. Passionate about using Data & Technology for Social good.

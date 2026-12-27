@@ -1,0 +1,112 @@
+---
+title: "How to create Blog using Quarto"
+description: "Build a simple blog in RStudio and put it online for free with GitHub Pages."
+author: "Shivangi Dixit"
+date: "2026-12-27"
+categories: [Quarto, Github]
+---
+
+![](quarto_blog_image.png){width="376"}
+
+Quarto is an open-source scientific and technical publishing system developed by Posit that allows you to build static websites and blogs directly from plain-text Markdown files and Jupyter notebooks.
+
+Built on Pandoc, it is widely used by data scientists, researchers, and developers to publish articles, books containing executable code, mathematical equations, and interactive visualizations.
+
+In this post, we'll create a blog in RStudio and publish it for free on GitHub Pages.
+
+## What you need
+
+- RStudio (recent versions come with Quarto)
+- Git installed on your computer
+- A GitHub account
+
+## 1. Create the blog
+
+In RStudio, go to **File \> New Project \> New Directory \> Quarto Blog**. Give it a name, such as `myblog`, and create the project.
+
+Open `index.qmd` and click **Render**. You'll see a preview of your new blog.
+
+These are the files you'll use most:
+
+| File          | What it does                      |
+|---------------|-----------------------------------|
+| `_quarto.yml` | Settings for the whole site       |
+| `index.qmd`   | Home page, which lists your posts |
+| `about.qmd`   | About page                        |
+| `posts/`      | Folder for your blog posts        |
+| `styles.css`  | Your own styling, if you want any |
+
+## 2. Get it ready for GitHub Pages
+
+Quarto normally saves the finished site in a folder called `_site`. GitHub Pages can read from a folder called `docs`, so we'll use that instead.
+
+Open `_quarto.yml` and change the `project` section at the top to this. Keep the spaces at the start of the lines, because they matter.
+
+``` yaml
+project:
+  type: website
+  output-dir: docs
+```
+
+Next, run this in the R **Console**. It adds an empty file that tells GitHub to publish your site as it is.
+
+``` r
+file.create(".nojekyll")
+```
+
+Now build the site by running Render button.
+
+You should see a new `docs` folder in the **Files** pane. If you don't, click the refresh icon.
+
+## 3. Upload it to GitHub
+
+On GitHub, create a new, empty public repository called `myblog`. Don't add a README.
+
+Then run these commands in the **Terminal**, one at a time. Replace `YOUR-USERNAME` with your own.
+
+``` bash
+git init
+git add .
+git commit -m "Create my blog"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/myblog.git
+git push -u origin main
+```
+
+You only need to do this full setup once.
+
+## 4. Turn on the website
+
+1.  Open your repository on GitHub and go to **Settings \> Pages**.
+2.  Under **Build and deployment**, choose **Deploy from a branch**.
+3.  Select `main` and `/docs`, then click **Save**.
+
+Wait a few minutes, then visit `https://YOUR-USERNAME.github.io/myblog`. Your blog is live!
+
+## 5. Write a new post
+
+Inside `posts`, create a folder for your post, such as `my-first-post`. Add a file called `index.qmd` to it and start with this:
+
+``` yaml
+---
+title: "My first post"
+date: "2026-12-27"
+categories: [news]
+---
+```
+
+Write your post below the second `---`. When you're happy with it, render the site and upload the changes:
+
+``` bash
+git add .
+git commit -m "Added my first post"
+git push
+```
+
+Use the same commands whenever you change something. A good first change is `about.qmd`, where you can tell readers who you are.
+
+## References
+
+<https://quarto.org/docs/get-started/hello/rstudio.html>
+
+[Quarto guide to GitHub Pages](https://quarto.org/docs/publishing/github-pages.html) covers other ways to publish, including doing it automatically with GitHub Actions.

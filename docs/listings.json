@@ -2,8 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
-      "/posts/post-with-code/index.html",
-      "/posts/welcome/index.html"
+      "/posts/connect-rstudio-to-git/index.html",
+      "/posts/create-blog-using-quarto/index.html"
     ]
   }
 ]

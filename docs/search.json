@@ -2,16 +2,16 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Shivangi Dixit",
+    "title": "R Blog",
     "section": "",
-    "text": "Post With Code\n\n\n\nnews\n\ncode\n\nanalysis\n\n\n\n\n\n\n\n\n\nDec 27, 2026\n\n\nHarlow Malloc\n\n\n\n\n\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nnews\n\n\n\n\n\n\n\n\n\nDec 24, 2026\n\n\nTristan O’Malley\n\n\n\n\n\nNo matching items"
+    "text": "How to connect Rstudio to Git and Github\n\n\n\nGithub\n\n\n\n\nA simple step-by-step guide to connect RStudio to Git and GitHub using a few lines of R.\n\n\n\n\n\n\nDec 27, 2026\n\n\nShivangi Dixit\n\n\n\n\n\n\n\n\n\n\n\n\nHow to create Blog using Quarto\n\n\n\nQuarto\n\nGithub\n\n\n\n\nBuild a simple blog in RStudio and put it online for free with GitHub Pages.\n\n\n\n\n\n\nDec 27, 2026\n\n\nShivangi Dixit\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/post-with-code/index.html",
     "href": "posts/post-with-code/index.html",
-    "title": "Post With Code",
+    "title": "How to create Blog using Quarto",
     "section": "",
-    "text": "This is a post with executable code.\n\n1 + 1\n\n[1] 2"
+    "text": "Quarto is an open-source scientific and technical publishing system developed by Posit that allows you to build static websites and blogs directly from plain-text Markdown files and Jupyter notebooks.\nBuilt on Pandoc, it is widely used by data scientists, researchers, and developers to publish articles, books containing executable code, mathematical equations, and interactive visualizations.\nIn this post, we’ll create a blog in RStudio and publish it for free on GitHub Pages."
   },
   {
     "objectID": "about.html",
@@ -23,8 +23,232 @@
   {
     "objectID": "posts/welcome/index.html",
     "href": "posts/welcome/index.html",
-    "title": "Welcome To My Blog",
+    "title": "How to connect Rstudio to Git and Github",
     "section": "",
-    "text": "This is the first post in a Quarto blog. Welcome!\n\nSince this post doesn’t specify an explicit image, the first image in the post will be used in the listing page of posts."
+    "text": "Git keeps a history of your work, so you can always go back to an earlier version. GitHub stores a copy online, which makes it easy to back up and share. Once RStudio is connected to both, you can do all of this without leaving RStudio.\nYou only need a GitHub account and a few lines of R. Run each command in the RStudio Console."
+  },
+  {
+    "objectID": "posts/post-with-code/index.html#what-you-need",
+    "href": "posts/post-with-code/index.html#what-you-need",
+    "title": "How to create Blog using Quarto",
+    "section": "What you need",
+    "text": "What you need\n\nRStudio (recent versions come with Quarto)\nGit installed on your computer\nA GitHub account"
+  },
+  {
+    "objectID": "posts/post-with-code/index.html#create-the-blog",
+    "href": "posts/post-with-code/index.html#create-the-blog",
+    "title": "How to create Blog using Quarto",
+    "section": "1. Create the blog",
+    "text": "1. Create the blog\nIn RStudio, go to File &gt; New Project &gt; New Directory &gt; Quarto Blog. Give it a name, such as myblog, and create the project.\nOpen index.qmd and click Render. You’ll see a preview of your new blog.\nThese are the files you’ll use most:\n\n\n\nFile\nWhat it does\n\n\n\n\n_quarto.yml\nSettings for the whole site\n\n\nindex.qmd\nHome page, which lists your posts\n\n\nabout.qmd\nAbout page\n\n\nposts/\nFolder for your blog posts\n\n\nstyles.css\nYour own styling, if you want any"
+  },
+  {
+    "objectID": "posts/post-with-code/index.html#get-it-ready-for-github-pages",
+    "href": "posts/post-with-code/index.html#get-it-ready-for-github-pages",
+    "title": "How to create Blog using Quarto",
+    "section": "2. Get it ready for GitHub Pages",
+    "text": "2. Get it ready for GitHub Pages\nQuarto normally saves the finished site in a folder called _site. GitHub Pages can read from a folder called docs, so we’ll use that instead.\nOpen _quarto.yml and change the project section at the top to this. Keep the spaces at the start of the lines, because they matter.\nproject:\n  type: website\n  output-dir: docs\nNext, run this in the R Console. It adds an empty file that tells GitHub to publish your site as it is.\nfile.create(\".nojekyll\")\nNow build the site by running Render button.\nYou should see a new docs folder in the Files pane. If you don’t, click the refresh icon."
+  },
+  {
+    "objectID": "posts/post-with-code/index.html#upload-it-to-github",
+    "href": "posts/post-with-code/index.html#upload-it-to-github",
+    "title": "How to create Blog using Quarto",
+    "section": "3. Upload it to GitHub",
+    "text": "3. Upload it to GitHub\nOn GitHub, create a new, empty public repository called myblog. Don’t add a README.\nThen run these commands in the Terminal, one at a time. Replace YOUR-USERNAME with your own.\ngit init\ngit add .\ngit commit -m \"Create my blog\"\ngit branch -M main\ngit remote add origin https://github.com/YOUR-USERNAME/myblog.git\ngit push -u origin main\nYou only need to do this full setup once."
+  },
+  {
+    "objectID": "posts/post-with-code/index.html#turn-on-the-website",
+    "href": "posts/post-with-code/index.html#turn-on-the-website",
+    "title": "How to create Blog using Quarto",
+    "section": "4. Turn on the website",
+    "text": "4. Turn on the website\n\nOpen your repository on GitHub and go to Settings &gt; Pages.\nUnder Build and deployment, choose Deploy from a branch.\nSelect main and /docs, then click Save.\n\nWait a few minutes, then visit https://YOUR-USERNAME.github.io/myblog. Your blog is live!"
+  },
+  {
+    "objectID": "posts/post-with-code/index.html#write-a-new-post",
+    "href": "posts/post-with-code/index.html#write-a-new-post",
+    "title": "How to create Blog using Quarto",
+    "section": "5. Write a new post",
+    "text": "5. Write a new post\nInside posts, create a folder for your post, such as my-first-post. Add a file called index.qmd to it and start with this:\n---\ntitle: \"My first post\"\ndate: \"2026-12-27\"\ncategories: [news]\n---\nWrite your post below the second ---. When you’re happy with it, render the site and upload the changes:\ngit add .\ngit commit -m \"Added my first post\"\ngit push\nUse the same commands whenever you change something. A good first change is about.qmd, where you can tell readers who you are."
+  },
+  {
+    "objectID": "posts/post-with-code/index.html#references",
+    "href": "posts/post-with-code/index.html#references",
+    "title": "How to create Blog using Quarto",
+    "section": "References",
+    "text": "References\nhttps://quarto.org/docs/get-started/hello/rstudio.html\nQuarto guide to GitHub Pages covers other ways to publish, including doing it automatically with GitHub Actions."
+  },
+  {
+    "objectID": "posts/welcome/index.html#install-git-and-two-r-packages",
+    "href": "posts/welcome/index.html#install-git-and-two-r-packages",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "1. Install Git and two R packages",
+    "text": "1. Install Git and two R packages\nDownload Git from git-scm.com and install it. Restart RStudio so it can find Git.\nThen install two helper packages:\n\ninstall.packages(c(\"usethis\", \"gitcreds\"))"
+  },
+  {
+    "objectID": "posts/welcome/index.html#tell-git-who-you-are",
+    "href": "posts/welcome/index.html#tell-git-who-you-are",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "2. Tell Git who you are",
+    "text": "2. Tell Git who you are\nGit adds your name and email to every change you save. Use the same email as your GitHub account.\n\nusethis::use_git_config(\n  user.name = \"Your Name\",\n  user.email = \"your.email@example.com\"\n)"
+  },
+  {
+    "objectID": "posts/welcome/index.html#create-a-github-token",
+    "href": "posts/welcome/index.html#create-a-github-token",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "3. Create a GitHub token",
+    "text": "3. Create a GitHub token\nA token works like a password that lets RStudio talk to GitHub.\n\nusethis::create_github_token()\n\nThis opens GitHub in your browser with the right options already selected. Choose an expiration date, click Generate token, and copy it straight away. GitHub shows it only once. You set this up once, and only need a new token when the old one expires."
+  },
+  {
+    "objectID": "posts/welcome/index.html#save-the-token",
+    "href": "posts/welcome/index.html#save-the-token",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "4. Save the token",
+    "text": "4. Save the token\n\ngitcreds::gitcreds_set()\n\nRun above code, and paste your copied token when prompted. Keep it private, and never save it in a script."
+  },
+  {
+    "objectID": "posts/welcome/index.html#start-using-git-in-your-project",
+    "href": "posts/welcome/index.html#start-using-git-in-your-project",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "5. Start using Git in your project",
+    "text": "5. Start using Git in your project\nOpen your project in RStudio and run:\n\nusethis::use_git()\n\nSay yes when it asks to commit your files. A commit is a saved snapshot of your work. If it asks to restart RStudio, say yes to that too.\nAt this point, your files are saved in Git on your computer only. They are not on GitHub yet."
+  },
+  {
+    "objectID": "posts/welcome/index.html#send-your-project-to-github",
+    "href": "posts/welcome/index.html#send-your-project-to-github",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "6. Send your project to GitHub",
+    "text": "6. Send your project to GitHub\n\nusethis::use_github()\n\nThis creates a new GitHub repository, links it to your project, and uploads your files. The new page then opens in your browser.\nThe repository is public by default. To keep it private, run this instead:\n\nusethis::use_github(private = TRUE)"
+  },
+  {
+    "objectID": "posts/welcome/index.html#already-have-a-repository-on-github",
+    "href": "posts/welcome/index.html#already-have-a-repository-on-github",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "Already have a repository on GitHub?",
+    "text": "Already have a repository on GitHub?\nDo steps 1 to 4, then skip steps 5 and 6 and do this:\n\nCopy the repository’s HTTPS link from GitHub.\nIn RStudio, go to File &gt; New Project &gt; Version Control &gt; Git.\nPaste the link, choose a folder, and click Create Project."
+  },
+  {
+    "objectID": "posts/welcome/index.html#what-to-do-from-now-on",
+    "href": "posts/welcome/index.html#what-to-do-from-now-on",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "What to do from now on",
+    "text": "What to do from now on\nYou will now see a Git tab in RStudio. Your everyday routine is short:\n\nPull to get the latest version from GitHub.\nMake your changes and save your files.\nTick the files you changed, then click Commit and write a short message.\nPush to send your changes to GitHub.\n\nThat’s it. Your Rstudio is now connected to Github. You can see your project under Repositories section on Github."
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html",
+    "href": "posts/connect-rstudio-to-git/index.html",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "",
+    "text": "Git keeps a history of your work, so you can always go back to an earlier version. GitHub stores a copy online, which makes it easy to back up and share. Once RStudio is connected to both, you can do all of this without leaving RStudio.\nYou only need a GitHub account and a few lines of R. Run each command in the RStudio Console."
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#install-git-and-two-r-packages",
+    "href": "posts/connect-rstudio-to-git/index.html#install-git-and-two-r-packages",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "1. Install Git and two R packages",
+    "text": "1. Install Git and two R packages\nDownload Git from git-scm.com and install it. Restart RStudio so it can find Git.\nThen install two helper packages:\n\ninstall.packages(c(\"usethis\", \"gitcreds\"))"
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#tell-git-who-you-are",
+    "href": "posts/connect-rstudio-to-git/index.html#tell-git-who-you-are",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "2. Tell Git who you are",
+    "text": "2. Tell Git who you are\nGit adds your name and email to every change you save. Use the same email as your GitHub account.\n\nusethis::use_git_config(\n  user.name = \"Your Name\",\n  user.email = \"your.email@example.com\"\n)"
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#create-a-github-token",
+    "href": "posts/connect-rstudio-to-git/index.html#create-a-github-token",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "3. Create a GitHub token",
+    "text": "3. Create a GitHub token\nA token works like a password that lets RStudio talk to GitHub.\n\nusethis::create_github_token()\n\nThis opens GitHub in your browser with the right options already selected. Choose an expiration date, click Generate token, and copy it straight away. GitHub shows it only once. You set this up once, and only need a new token when the old one expires."
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#save-the-token",
+    "href": "posts/connect-rstudio-to-git/index.html#save-the-token",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "4. Save the token",
+    "text": "4. Save the token\n\ngitcreds::gitcreds_set()\n\nRun above code, and paste your copied token when prompted. Keep it private, and never save it in a script."
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#start-using-git-in-your-project",
+    "href": "posts/connect-rstudio-to-git/index.html#start-using-git-in-your-project",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "5. Start using Git in your project",
+    "text": "5. Start using Git in your project\nOpen your project in RStudio and run:\n\nusethis::use_git()\n\nSay yes when it asks to commit your files. A commit is a saved snapshot of your work. If it asks to restart RStudio, say yes to that too.\nAt this point, your files are saved in Git on your computer only. They are not on GitHub yet."
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#send-your-project-to-github",
+    "href": "posts/connect-rstudio-to-git/index.html#send-your-project-to-github",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "6. Send your project to GitHub",
+    "text": "6. Send your project to GitHub\n\nusethis::use_github()\n\nThis creates a new GitHub repository, links it to your project, and uploads your files. The new page then opens in your browser.\nThe repository is public by default. To keep it private, run this instead:\n\nusethis::use_github(private = TRUE)"
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#already-have-a-repository-on-github",
+    "href": "posts/connect-rstudio-to-git/index.html#already-have-a-repository-on-github",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "Already have a repository on GitHub?",
+    "text": "Already have a repository on GitHub?\nDo steps 1 to 4, then skip steps 5 and 6 and do this:\n\nCopy the repository’s HTTPS link from GitHub.\nIn RStudio, go to File &gt; New Project &gt; Version Control &gt; Git.\nPaste the link, choose a folder, and click Create Project."
+  },
+  {
+    "objectID": "posts/connect-rstudio-to-git/index.html#what-to-do-from-now-on",
+    "href": "posts/connect-rstudio-to-git/index.html#what-to-do-from-now-on",
+    "title": "How to connect Rstudio to Git and Github",
+    "section": "What to do from now on",
+    "text": "What to do from now on\nYou will now see a Git tab in RStudio. Your everyday routine is short:\n\nPull to get the latest version from GitHub.\nMake your changes and save your files.\nTick the files you changed, then click Commit and write a short message.\nPush to send your changes to GitHub.\n\nThat’s it. Your Rstudio is now connected to Github. You can see your project under Repositories section on Github.\nReferences:\nhttps://rfortherestofus.com/2021/02/how-to-use-git-github-with-r\nhttps://jmausolf.github.io/courses/cfss/git05.html"
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html",
+    "href": "posts/create-blog-using-quarto/index.html",
+    "title": "How to create Blog using Quarto",
+    "section": "",
+    "text": "Quarto is an open-source scientific and technical publishing system developed by Posit that allows you to build static websites and blogs directly from plain-text Markdown files and Jupyter notebooks.\nBuilt on Pandoc, it is widely used by data scientists, researchers, and developers to publish articles, books containing executable code, mathematical equations, and interactive visualizations.\nIn this post, we’ll create a blog in RStudio and publish it for free on GitHub Pages."
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html#what-you-need",
+    "href": "posts/create-blog-using-quarto/index.html#what-you-need",
+    "title": "How to create Blog using Quarto",
+    "section": "What you need",
+    "text": "What you need\n\nRStudio (recent versions come with Quarto)\nGit installed on your computer\nA GitHub account"
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html#create-the-blog",
+    "href": "posts/create-blog-using-quarto/index.html#create-the-blog",
+    "title": "How to create Blog using Quarto",
+    "section": "1. Create the blog",
+    "text": "1. Create the blog\nIn RStudio, go to File &gt; New Project &gt; New Directory &gt; Quarto Blog. Give it a name, such as myblog, and create the project.\nOpen index.qmd and click Render. You’ll see a preview of your new blog.\nThese are the files you’ll use most:\n\n\n\nFile\nWhat it does\n\n\n\n\n_quarto.yml\nSettings for the whole site\n\n\nindex.qmd\nHome page, which lists your posts\n\n\nabout.qmd\nAbout page\n\n\nposts/\nFolder for your blog posts\n\n\nstyles.css\nYour own styling, if you want any"
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html#get-it-ready-for-github-pages",
+    "href": "posts/create-blog-using-quarto/index.html#get-it-ready-for-github-pages",
+    "title": "How to create Blog using Quarto",
+    "section": "2. Get it ready for GitHub Pages",
+    "text": "2. Get it ready for GitHub Pages\nQuarto normally saves the finished site in a folder called _site. GitHub Pages can read from a folder called docs, so we’ll use that instead.\nOpen _quarto.yml and change the project section at the top to this. Keep the spaces at the start of the lines, because they matter.\nproject:\n  type: website\n  output-dir: docs\nNext, run this in the R Console. It adds an empty file that tells GitHub to publish your site as it is.\nfile.create(\".nojekyll\")\nNow build the site by running Render button.\nYou should see a new docs folder in the Files pane. If you don’t, click the refresh icon."
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html#upload-it-to-github",
+    "href": "posts/create-blog-using-quarto/index.html#upload-it-to-github",
+    "title": "How to create Blog using Quarto",
+    "section": "3. Upload it to GitHub",
+    "text": "3. Upload it to GitHub\nOn GitHub, create a new, empty public repository called myblog. Don’t add a README.\nThen run these commands in the Terminal, one at a time. Replace YOUR-USERNAME with your own.\ngit init\ngit add .\ngit commit -m \"Create my blog\"\ngit branch -M main\ngit remote add origin https://github.com/YOUR-USERNAME/myblog.git\ngit push -u origin main\nYou only need to do this full setup once."
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html#turn-on-the-website",
+    "href": "posts/create-blog-using-quarto/index.html#turn-on-the-website",
+    "title": "How to create Blog using Quarto",
+    "section": "4. Turn on the website",
+    "text": "4. Turn on the website\n\nOpen your repository on GitHub and go to Settings &gt; Pages.\nUnder Build and deployment, choose Deploy from a branch.\nSelect main and /docs, then click Save.\n\nWait a few minutes, then visit https://YOUR-USERNAME.github.io/myblog. Your blog is live!"
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html#write-a-new-post",
+    "href": "posts/create-blog-using-quarto/index.html#write-a-new-post",
+    "title": "How to create Blog using Quarto",
+    "section": "5. Write a new post",
+    "text": "5. Write a new post\nInside posts, create a folder for your post, such as my-first-post. Add a file called index.qmd to it and start with this:\n---\ntitle: \"My first post\"\ndate: \"2026-12-27\"\ncategories: [news]\n---\nWrite your post below the second ---. When you’re happy with it, render the site and upload the changes:\ngit add .\ngit commit -m \"Added my first post\"\ngit push\nUse the same commands whenever you change something. A good first change is about.qmd, where you can tell readers who you are."
+  },
+  {
+    "objectID": "posts/create-blog-using-quarto/index.html#references",
+    "href": "posts/create-blog-using-quarto/index.html#references",
+    "title": "How to create Blog using Quarto",
+    "section": "References",
+    "text": "References\nhttps://quarto.org/docs/get-started/hello/rstudio.html\nQuarto guide to GitHub Pages covers other ways to publish, including doing it automatically with GitHub Actions."
   }
 ]
